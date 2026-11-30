@@ -26,7 +26,11 @@ prela(ci2613, ci3825).
 prela(ci3725, ci4721).
 
 % ------------------------------------------------- tus predicados
-
+% prelacion_total(A, B): se verifica recursivamente si A es en algún momento requisito de B
+% para probar la funcion basta con realizar "?- prelacion_total(X, Y)" con X, Y siendo tanto
+% variables como un valor como "ma1111", "ci3725", entre otros. En caso de usar variables, se
+% ha de presionar ";" despues de que aparezca el resultado de la consulta individual para pasar
+% a la siguiente.
 prelacion_total(A, B) :- prela(A, B).
 prelacion_total(A, B) :- prela(A, C),
 			  prelacion_total(C, B).
