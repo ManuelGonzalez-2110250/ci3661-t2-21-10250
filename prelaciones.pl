@@ -26,7 +26,7 @@ prela(ci2613, ci3825).
 prela(ci3725, ci4721).
 
 % ------------------------------------------------- tus predicados
-% prelacion_total(A, B): se verifica recursivamente si A es en algún momento requisito de B
+% prelacion_total(A, B): se verifica si A es en algún momento requisito de B
 % para probar la funcion basta con realizar "?- prelacion_total(X, Y)." con X, Y siendo tanto
 % variables como un valor como "ma1111", "ci3725", entre otros. En caso de usar variables, se
 % ha de presionar ";" despues de que aparezca el resultado de la consulta individual para pasar
@@ -35,10 +35,9 @@ prelacion_total(A, B) :- prela(A, B).
 prelacion_total(A, B) :- prela(A, C),
 			  prelacion_total(C, B).
 	
-% cadena(A, B, Camino): Similar a la aplicación de DFS vista en clase, pero sin la verificacion
-% que garantiza que no se tome un término 2 veces. para usarlo basta con realizar 
-% "?- cadena(X, Y, C)." con X, Y siendo tanto variables como un valor como "ma1111", "ci3725", etc.
-% se presiona ; para concluir la ejecución recibiendo "false."
+% cadena(A, B, Camino): Se crea una lista que reporta las diferentes prelaciones
+% para usarlo basta con realizar "?- cadena(X, Y, C)." con X, Y siendo tanto variables como un 
+% valor como "ma1111", "ci3725", etc. se presiona ; para concluir la ejecución recibiendo "false."
 cadena(A, B, Camino):-
 	cadena_rec(A,B,[A], Inv), reverse(Inv, Camino).
 	
@@ -48,8 +47,7 @@ cadena_rec(A, B, Vis, Camino ) :-
 	cadena_rec(C, B , [C | Vis], Camino).
 
 
-% no_miembro(X, Lista): Se verifica recursivamente si el término llega a 2 casos bases, o se consigue,
-% por consigueinte en false (es miembro), o no se consigue (no es miembro).
+% no_miembro(X, Lista): Se comprueba si X no pertenece a Lista
 % se prueba con "?- no_miembro(X, C)." donde X es un termino, Lista  es una lista de la forma [Xl,Yl,..]
 % donde Xl,Yl, ..., son términos.
 no_miembro(X, [X |_ ]):-
@@ -60,8 +58,8 @@ no_miembro(X, [A | Cola]) :-
 	no_miembro(X, Cola).
 
 
-% cadena_segura(A, B, Camino): Mismo patrón que DFS, solo que en ligar de \+ se comprueba si 
-% no es miembro manualmente, ahora no falla con bucles. 
+% cadena_segura(A, B, Camino): Se comprueba lo mismo que cadena(A ,B , Camino), pero verifica que terminos
+% ya han sido revisados previamente
 % se prueba igual que cadena, dìgase "?- cadena(X, Y, C)." 
 cadena_segura(A, B, Camino):-
 	cadena_seg_rec(A,B,[A], Inv), reverse(Inv, Camino).
