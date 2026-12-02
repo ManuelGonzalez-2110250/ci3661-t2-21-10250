@@ -46,11 +46,20 @@ requisitos(ci2525, [ma1111]).
 
 % ------------------------------------------------- Problema 2
 
+% profesor_de(Profesor, Estudiante): Si Profesor da una Materia, && Estudiante
+% cursa Materia, entonces true.
+% Para el uso de la funcion basta con "?- profesor_de(X, Y)." donde X puede
+% ser una variable o un profesor, mientras que Y puede ser una variable
+% o un profesor.
 profesor_de(Profesor, Estudiante):-
 	dicta(Profesor, Materia),
 	cursa(Estudiante, Materia).
 
-% aprobado(?Estudiante, ?Materia)
+
+aprobado(Estudiante, Materia):-
+	cursa(Estudiante, Materia),
+	nota(Estudiante, Materia ,Nota),
+	Nota >= 50.
 
 % aplazado(?Estudiante)
 
