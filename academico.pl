@@ -26,7 +26,7 @@ cursa(kyoko,  ma1111).
 cursa(kyoko,  ci3725).
 cursa(mami,   ci3725).
 
-% nota(Estudiante, Materia, Nota), sobre 100. Se aprueba con 50 o más.
+% nota(Estudiante, Materia, Nota), sobre 100. Se aprueba con 50 o mas .
 nota(madoka, ma1111, 77).
 nota(madoka, ci2613, 62).
 nota(homura, ci2613, 98).

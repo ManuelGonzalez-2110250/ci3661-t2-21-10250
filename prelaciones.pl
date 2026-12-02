@@ -23,19 +23,30 @@ prela(ci3641, ci3661).
 prela(ci3641, ci3725).
 prela(ci2527, ci3725).
 prela(ci2613, ci3825).
+prela(ci4721, ma1111).
 prela(ci3725, ci4721).
 
 % ------------------------------------------------- tus predicados
 % prelacion_total(A, B): se verifica recursivamente si A es en algún momento requisito de B
-% para probar la funcion basta con realizar "?- prelacion_total(X, Y)" con X, Y siendo tanto
+% para probar la funcion basta con realizar "?- prelacion_total(X, Y)." con X, Y siendo tanto
 % variables como un valor como "ma1111", "ci3725", entre otros. En caso de usar variables, se
 % ha de presionar ";" despues de que aparezca el resultado de la consulta individual para pasar
 % a la siguiente.
 prelacion_total(A, B) :- prela(A, B).
 prelacion_total(A, B) :- prela(A, C),
 			  prelacion_total(C, B).
-
-% cadena(?A, ?B, ?Camino)
+	
+% cadena(A, B, Camino): Similar a la aplicación de DFS vista en clase, pero sin la verificacion
+% que garantiza que no se tome un término 2 veces. para usarlo basta con realizar 
+% "?- cadena(X, Y, C)." con X, Y siendo tanto variables como un valor como "ma1111", "ci3725", etc.
+% se presiona ; para concluir la ejecución recibiendo "false."
+cadena(A, B, Camino):-
+	cadena_rec(A,B,[A], Inv), reverse(Inv, Camino).
+	
+cadena_rec(A, A, Vis, Vis).
+cadena_rec(A, B, Vis, Camino ) :- 
+	prela(A, C),
+	cadena_rec(C, B , [C | Vis], Camino).
 
 % no_miembro(+X, +Lista)
 
