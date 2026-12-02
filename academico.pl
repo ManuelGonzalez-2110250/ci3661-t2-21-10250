@@ -88,7 +88,9 @@ puede_inscribir(Estudiante, Materia):-
 	requisitos(Materia, Ms),
 	aprobo_todas(Estudiante, Ms).
 	
-
+% companeros(E1, E2): si E1 != a E2, se busca si ambos comparten una materia cursada.
+% para ejecutar basta con companeros(X,Y) donde X,Y son estudiantes. Ambas
+% pueden ser variables.
 companeros(E1, E2):-
 	E1 \== E2,
 	cursa(E1, Materia),
