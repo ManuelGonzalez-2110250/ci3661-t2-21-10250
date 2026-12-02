@@ -1,0 +1,26 @@
+Problema 1.
+c.1)  ¿Qué pasa con la consulta prelacion_total(ma1111, X) si se piden todas las respuestas con
+      ;? ¿Y con prelacion_total(ci3661, ma1111)? Explica por qué, en términos del árbol de
+      búsqueda, no solo qué observas.
+      
+      La consulta de prelación total (ma1111, X) con ";" cuando se añade prela(ci4721, ma1111),
+      entra en un ciclo y por consiguiente no acaba la búsqueda, si se ve en términos del arbol,
+      por definición deja de ser un árbol, al contener un ciclo, y pasa de un término a otro
+      sin detenerse (a menos que se deje de usar ; o se detenga el programa). En cambio con 
+      prelacion_total(ci3661, ma1111) no se  ve, dado que Ci3661, no pertenece al ciclo de
+      ma1111, dígase, no existe una forma de volver a ma1111, como si ocurre con aquellos terminos 
+      que van de ma1111 a ci4721.
+      
+c.2) ¿Cambia algo si inviertes el orden de las dos cláusulas de tu prelacion_total? ¿Y si inviertes
+     el orden de los objetivos en la cláusula recursiva? Pruébalo y explícalo.
+     
+     si se cambia prelacion_total(A, B) para que sea prelacion_total(B, A): sin modificar el resto
+     del código, lo único que consigue es que ahora se pregunte "es B prelado por A?" en lugar de 
+     "A prela B?", esto se debe a que solo se modificó la entrada, más no el resto del código. 
+     Si se invierte el orden de los objetivos exclusivamente en la llamada recursiva existiría un
+     problema en la lógica, vease que en caso base es "prela(A, B)." y la llamada recursiva
+     "prelacion_total(B, C)." ahora backtracking no busca el C t q si A prela C, entonces C prela B,
+     busca el C donde A prela C y B prela C, por lo que busca un término que esté prelado tanto por
+     A como por B.
+     
+     

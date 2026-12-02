@@ -23,7 +23,6 @@ prela(ci3641, ci3661).
 prela(ci3641, ci3725).
 prela(ci2527, ci3725).
 prela(ci2613, ci3825).
-prela(ci4721, ma1111).
 prela(ci3725, ci4721).
 
 % ------------------------------------------------- tus predicados
@@ -48,6 +47,28 @@ cadena_rec(A, B, Vis, Camino ) :-
 	prela(A, C),
 	cadena_rec(C, B , [C | Vis], Camino).
 
-% no_miembro(+X, +Lista)
 
-% cadena_segura(+A, ?B, ?Camino)
+% no_miembro(X, Lista): Se verifica recursivamente si el término llega a 2 casos bases, o se consigue,
+% por consigueinte en false (es miembro), o no se consigue (no es miembro).
+% se prueba con "?- no_miembro(X, C)." donde X es un termino, Lista  es una lista de la forma [Xl,Yl,..]
+% donde Xl,Yl, ..., son términos.
+no_miembro(X, [X |_ ]):-
+       false.
+no_miembro(_, []).
+no_miembro(X, [A | Cola]) :-
+        X \== A,
+	no_miembro(X, Cola).
+
+
+% cadena_segura(A, B, Camino): Mismo patrón que DFS, solo que en ligar de \+ se comprueba si 
+% no es miembro manualmente, ahora no falla con bucles. 
+% se prueba igual que cadena, dìgase "?- cadena(X, Y, C)." 
+cadena_segura(A, B, Camino):-
+	cadena_seg_rec(A,B,[A], Inv), reverse(Inv, Camino).
+	
+cadena_seg_rec(A, A, Vis, Vis).
+cadena_seg_rec(A, B, Vis, Camino ) :- 
+	prela(A, C),
+	no_miembro(C, Vis),
+	cadena_seg_rec(C, B , [C | Vis], Camino).
+
