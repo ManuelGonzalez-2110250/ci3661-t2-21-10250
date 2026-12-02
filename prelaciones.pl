@@ -61,7 +61,7 @@ no_miembro(X, [A | Cola]) :-
 % cadena_segura(A, B, Camino): Se comprueba lo mismo que cadena(A ,B , Camino), pero verifica que terminos
 % ya han sido revisados previamente
 % se prueba igual que cadena, dìgase "?- cadena(X, Y, C)." 
-cadena_segura(A, B, Camino):-
+cadena_segura(+A, B, Camino):-
 	cadena_seg_rec(A,B,[A], Inv), reverse(Inv, Camino).
 	
 cadena_seg_rec(A, A, Vis, Vis).

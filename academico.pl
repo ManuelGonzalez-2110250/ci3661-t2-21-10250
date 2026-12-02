@@ -24,8 +24,6 @@ cursa(sayaka, ci2613).
 cursa(sayaka, ci3661).
 cursa(kyoko,  ma1111).
 cursa(kyoko,  ci3725).
-cursa(kyoko,  ci3661).
-
 cursa(mami,   ci3725).
 
 % nota(Estudiante, Materia, Nota), sobre 100. Se aprueba con 50 o mas .
@@ -36,8 +34,6 @@ nota(homura, ci3725, 91).
 nota(sayaka, ci2613, 41).
 nota(kyoko,  ma1111, 35).
 nota(kyoko,  ci3725, 48).
-nota(kyoko,  ci3661, 48).
-
 nota(mami,   ci3725, 85).
 % Las demás inscripciones todavía no tienen nota (se están cursando).
 
@@ -76,8 +72,24 @@ aplazado(Estudiante):-
 	nota(Estudiante, Materia, Nota),
 	Nota < 50.
 
-% aprobo_todas(?Estudiante, +Materias)
+% aprobo_todas(Estudiante, Ms): si existe una nota del estudainte en la materias de la lista, se ve si es mayor a 50
+% se ejecuta con "?- aprobo_todas(X, Lista)." donde X es un estudiante o una variable, Lista es una lista
+% de materias.
+aprobo_todas(_, []).
+aprobo_todas(Estudiante, [Materia | Cola]):-
+	nota(Estudiante, Materia, Nota),
+	Nota >= 50,
+	aprobo_todas(Estudiante, Cola).
 
-% puede_inscribir(?Estudiante, ?Materia)
+% puede_inscribir(Estudiante, Materia): si existe la materia con sus requisitos, se comprueban si el estudiante
+% aprobó todos. para ejecutar basta con puede_inscribir(X,Y) donde X es un estudiante, Y es una materia. Ambas
+% pueden ser variables.
+puede_inscribir(Estudiante, Materia):-
+	requisitos(Materia, Ms),
+	aprobo_todas(Estudiante, Ms).
+	
 
-% companeros(?E1, ?E2)
+companeros(E1, E2):-
+	E1 \== E2,
+	cursa(E1, Materia),
+	cursa(E2, Materia).
