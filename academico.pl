@@ -24,6 +24,8 @@ cursa(sayaka, ci2613).
 cursa(sayaka, ci3661).
 cursa(kyoko,  ma1111).
 cursa(kyoko,  ci3725).
+cursa(kyoko,  ci3661).
+
 cursa(mami,   ci3725).
 
 % nota(Estudiante, Materia, Nota), sobre 100. Se aprueba con 50 o mas .
@@ -34,6 +36,8 @@ nota(homura, ci3725, 91).
 nota(sayaka, ci2613, 41).
 nota(kyoko,  ma1111, 35).
 nota(kyoko,  ci3725, 48).
+nota(kyoko,  ci3661, 48).
+
 nota(mami,   ci3725, 85).
 % Las demás inscripciones todavía no tienen nota (se están cursando).
 
@@ -55,13 +59,22 @@ profesor_de(Profesor, Estudiante):-
 	dicta(Profesor, Materia),
 	cursa(Estudiante, Materia).
 
-
+% aprobado(Estudiante, Materia): si un estuduante cursa la materia, se obtiene la nota
+% se combrueba si dicha nota es mayor o igual a 50.
+% para probar se usa "?- aprobado(X, Y)." donde X es un estudiante o una variable, Y es una
+% materia o una vatiable.
 aprobado(Estudiante, Materia):-
 	cursa(Estudiante, Materia),
 	nota(Estudiante, Materia ,Nota),
 	Nota >= 50.
 
-% aplazado(?Estudiante)
+% aplazado(Estudiante): para todas las materias que cursa un estudiante si en alguna la nota es
+% menor que 50, true
+% para probar se usa "?- aplazado(X)." donde X es un estudiante o una variable,
+aplazado(Estudiante):-
+	cursa(Estudiante, Materia),
+	nota(Estudiante, Materia, Nota),
+	Nota < 50.
 
 % aprobo_todas(?Estudiante, +Materias)
 

@@ -23,4 +23,10 @@ c.2) ¿Cambia algo si inviertes el orden de las dos cláusulas de tu prelacion_t
      busca el C donde A prela C y B prela C, por lo que busca un término que esté prelado tanto por
      A como por B.
      
+Problema 2.
+c.2) ¿cuántas veces responde aplazado(kyoko) si pides más respuestas con ;? ¿Por qué? ¿Es un error?
+	responde 2 veces si no se modifica la base de conocimiento (una normal y otra con ;), si se
+	añade 1 materia reprobada adicional, esta retornará una 3ra vez. Cuando se pide ; le dices
+	a prolog que continúe la búsqueda, y este no parará hasta que encuentre todas las posibilidades
+	mediante backtracking. Asì, no es un error.
      
