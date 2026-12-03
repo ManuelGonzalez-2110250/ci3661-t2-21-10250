@@ -106,6 +106,14 @@ Problema 3.
 	ERROR: Arguments are not sufficiently instantiated
 	Explicación: Similar al caso anterior
 	---------------------------------------------------------------------------
+	
+	Lo más probable sea que no, dado que una de las fallas se debe a la gran catidad de casos
+	de backtracking, con las herramientas y restricciones actuales, no creo posible que se pueda.
+	De ahí, sin las restricciones, tal vez sea posible, ¿Que se debe cambiar? posiblemente añadir
+	Un paso de poda en la función de comprimir. Dado la falta de experticica y que no he leido y 
+	comprendido el resto de herramientas que poseemos, desconozco si de verdad con una buena poda 
+	se puede llegar al resultado. 
+
 
 
 
