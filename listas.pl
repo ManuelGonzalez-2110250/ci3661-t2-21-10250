@@ -6,11 +6,13 @@
 % =====================================================================
 :- encoding(utf8).
 
+
+% comprimir(Lista, Comprimida):
 % Se inicializa el caso Base, luego se verifica recursivamente si cada termino es igual, 
 % de ser así se suma 1 al contador, caso contrario se añade el término a comprimida.
 % Para ejecutar se usa  "?- comprimir(Lista, X)." donde Lista es una lista de términos
 % X es una variable o una lista que debería ser la lista comprimida.
-comprimir(+Lista, Comprimida):-
+comprimir(Lista, Comprimida):-
 	comprimir_aux(Lista, Comprimida).
 	
 comprimir_aux([], []).	
@@ -27,5 +29,27 @@ comprimir_rec([A | Listacola], B, Cont, [B-Cont | Comprimidacola]):-
 comprimir_rec([], X, Cont, [X-Cont]).
 
 
+% expandir(Comprimida, Lista): se comprueba 1 a 1 si el número del par
+% coincide con el número de elementos del mismo tipo en la lista.
+% para ejecutar se usa "?- cexpandir(Lista, X)." donde Lista es una
+% lista cuyos elementos son pares de la forma (X-Num) donde X es un elemento
+% Num es un número positivo, X puede ser una vatiable o una lista donde 
+% tanto la cantidad de elementos, como el orden coinciden con "Lista".
+expandir(Comprimida, Lista):-
+	expandir_aux(Comprimida, Lista).
+	
+expandir_aux([], []).	
+expandir_aux([A-Num | Comprimidacola], Lista):-
+	Num > 0,
+	expandir_rec(A , Num, Sublista),
+	expandir_aux(Comprimidacola, Resto),
+	append(Sublista, Resto, Lista).
+	
+expandir_rec(_, 0, []).
+expandir_rec(A, Num, [A | Cola]):-
+	Num > 0,
+	Num1 is Num - 1,
+	expandir_rec(A, Num1, Cola).
+	
 
 
