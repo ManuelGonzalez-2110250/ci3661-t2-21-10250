@@ -1,3 +1,6 @@
+Declaración de IA:
+se usó Gemini para corregir detalles de ejecución para el problema 3, ambos apartados.
+
 Problema 1.
 c.1)  ¿Qué pasa con la consulta prelacion_total(ma1111, X) si se piden todas las respuestas con
       ;? ¿Y con prelacion_total(ci3661, ma1111)? Explica por qué, en términos del árbol de
@@ -42,3 +45,68 @@ e.2)    ¿por qué companeros(madoka, homura) tiene éxito más de una vez? ¿Qu
 	al resultado, más debería cambiar algo en la ejecución dado que primero se verificaría E1 \== E2 parando la 
 	ejecución y evitando backtracking, debería ser causado por el orden de ejecución, consiguiendo ser más optimo
      
+     
+Problema 3. 
+	C) Sea D la lista de los siete dígitos de tu carnet, en orden (para 19-10437, D = [1,9,1,0,4,3,7]). En respuestas.txt,
+	para cada uno de tus dos predicados y cada uno de los cuatro modos (+,+), (+,-), (-,+), (-,-), escribe la consulta exacta
+	que hiciste (usa D y la compresión de D donde haga falta), lo que respondió SWI-Prolog (primeras respuestas, false, error o
+	“no termina”) y una explicación de una o dos líneas de por qué, en términos de tu código. Termina con un párrafo: ¿se puede
+	escribir un solo predicado que funcione bien en los modos (+,-) y (-,+)? ¿Qué habría que cambiar en el tuyo?
+	
+	Con comprimir: ============================================================
+	
+	?- comprimir([2,1,1,0,2,5,0], [2-1, 1-2, 0-1, 2-1, 5-1, 0-1]).
+	true ;
+	false.
+	
+	Explicación: Funciona bien
+	---------------------------------------------------------------------------
+		?- comprimir([2,1,1,0,2,5,0], L).
+	L = [2-1, 1-2, 0-1, 2-1, 5-1, 0-1] ;
+	false.
+		
+	Explicación: funciona bien
+	---------------------------------------------------------------------------
+	?- comprimir(L, [2-1, 1-2, 0-1, 2-1, 5-1, 0-1]).
+	ERROR: Stack limit (1.0Gb) exceeded
+	Explicación: Dado que prolog funciona con backtracking, trata de conseguir todas
+	Las posibles combinaciones, y por como lo construye, tiene más posibilidades 
+	de lo que permite
+	---------------------------------------------------------------------------
+
+	?- comprimir(C, L).
+	C = L, L = [] ;
+	ERROR: Stack limit (1.0Gb) exceeded
+	Explicación: Similar a la anterior, pero más agresivo al tratar de deducir 2 variables
+	---------------------------------------------------------------------------
+	
+	
+	con expandir ==============================================================
+	
+	?- expandir([2-1, 1-2, 0-1, 2-1, 5-1, 0-1], [2,1,1,0,2,5,0]).
+	true ;
+	false.
+	Explicación: funciona correctamente
+	---------------------------------------------------------------------------
+	
+	?- expandir([2-1, 1-2, 0-1, 2-1, 5-1, 0-1], D).
+	D = [2, 1, 1, 0, 2, 5, 0] ;
+	false.
+	Explicación: Funciona correctamente
+	---------------------------------------------------------------------------
+	
+	?- expandir(D, [2,1,1,0,2,5,0]).
+	ERROR: Arguments are not sufficiently instantiated
+	Explicación: El mensaje me da d adeducir que el prolog no puede deducir que Num >
+	0 (falla en la línea donde se solicita Num > 0)
+	---------------------------------------------------------------------------
+
+	?- expandir(D, C).
+	D = C, C = [] ;
+	ERROR: Arguments are not sufficiently instantiated
+	Explicación: Similar al caso anterior
+	---------------------------------------------------------------------------
+
+
+
+
